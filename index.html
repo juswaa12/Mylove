@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Love ❤️</title>
+  <meta name="description" content="A little surprise web page made with love." />
+  <style>
+    :root{
+      --bg: #0f1226;
+      --bg-2:#121638;
+      --card:#171b3b;
+      --text:#f7f8ff;
+      --muted:#cfd3ff;
+      --accent:#ff6bb5;
+      --accent-2:#7dd3fc;
+      --glow: 0 0 30px rgba(255,107,181,.35), 0 0 60px rgba(125,211,252,.25);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      color:var(--text); background: radial-gradient(1200px 800px at 80% -10%, #1a1f4a 0%, rgba(26,31,74,0) 60%),
+               radial-gradient(900px 700px at -10% 20%, #1a133a 0%, rgba(26,19,58,0) 55%),
+               linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      overflow-x:hidden;
+    }
+    .hearts{position:fixed; inset:0; pointer-events:none; overflow:hidden;}
+    .heart{position:absolute; width:18px; height:18px; transform:rotate(45deg);
+      background:var(--accent); opacity:.55; filter: drop-shadow(0 0 6px rgba(255,107,181,.45));
+      animation: floatUp linear forwards;
+    }
+    .heart::before,.heart::after{content:""; position:absolute; width:100%; height:100%; background:inherit; border-radius:50%}
+    .heart::before{left:-50%}
+    .heart::after{top:-50%}
+    @keyframes floatUp{to{transform:translateY(-120vh) rotate(45deg); opacity:0}}
+
+    .wrap{max-width:1100px; margin:auto; padding:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+          border:1px solid rgba(255,255,255,.08); border-radius:var(--radius);
+          box-shadow:0 10px 30px rgba(0,0,0,.25), var(--glow);
+          backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+          overflow:hidden}
+    .pad{padding:28px}
+
+    .hero{display:grid; place-items:center; min-height:70vh; text-align:center; gap:16px; position:relative}
+    .badge{display:inline-block; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14); font-size:14px; color:var(--muted)}
+    .title{font-weight:800; font-size: clamp(36px, 5vw, 64px); line-height:1.05; letter-spacing: .4px;
+      text-shadow: 0 8px 40px rgba(0,0,0,.4)}
+    .subtitle{color:var(--muted); font-size: clamp(16px, 2.4vw, 20px)}
+    .actions{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:10px}
+    .btn{cursor:pointer; border:none; border-radius:14px; padding:14px 20px; font-weight:700; font-size:16px}
+    .btn-primary{background:linear-gradient(135deg, var(--accent), #ffa4cf); color:#140916; box-shadow:0 6px 24px rgba(255,107,181,.4)}
+    .btn-ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.18)}
+
+    section{margin:36px 0}
+    h2{font-size: clamp(22px, 4vw, 32px); margin:0 0 6px; letter-spacing:.3px}
+    p.lead{margin:0 0 18px; color:var(--muted)}
+
+    .countdown{display:flex; gap:10px; flex-wrap:wrap}
+    .unit{flex:1 1 120px; text-align:center; padding:18px; border-radius:16px; background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08)}
+    .num{font-size:32px; font-weight:800}
+    .label{font-size:12px; color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+    @media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .slot{aspect-ratio:1/1; border-radius:16px; background:rgba(255,255,255,.08);
+          border:1px solid rgba(255,255,255,.22); overflow:hidden; position:relative}
+    .slot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+
+    .letter{white-space:pre-wrap; line-height:1.6; font-size:16px}
+
+    .timeline{position:relative; padding-left:24px}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(var(--accent), transparent)}
+    .moment{position:relative; margin:16px 0; padding-left:8px}
+    .dot{position:absolute; left:-1px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,107,181,.22)}
+    .moment h3{margin:0 0 4px; font-size:18px}
+    .moment p{margin:0; color:var(--muted)}
+
+    footer{margin:54px 0 30px; text-align:center; color:var(--muted); font-size:13px}
+
+    .hidden{display:none}
+
+    .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:20px; background:#10142d; color:var(--text);
+      border:1px solid rgba(255,255,255,.18); padding:10px 14px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; transition:.35s}
+    .toast.show{opacity:1; bottom:28px}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="wrap">
+    <section class="hero card pad" id="hero">
+      <span class="badge">For My Disney Princess 👑</span>
+      <h1 class="title" id="typewriter">Hi Bbyy, tap the button below…</h1>
+      <p class="subtitle">I built this just to see you smile. There are memories to see, a letter to read, and a countdown to our next special day.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="openBtn">Open the Surprise ✨</button>
+        <button class="btn btn-ghost" id="musicBtn">Play Music ♪</button>
+      </div>
+      <audio id="song" preload="auto">
+        <source src="1.mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <section class="card pad hidden" id="countdownCard">
+      <h2>Counting down to our next monthsary 💞</h2>
+      <div class="countdown" id="countdown">
+        <div class="unit"><div class="num" id="d">0</div><div class="label">Days</div></div>
+        <div class="unit"><div class="num" id="h">0</div><div class="label">Hours</div></div>
+        <div class="unit"><div class="num" id="m">0</div><div class="label">Minutes</div></div>
+        <div class="unit"><div class="num" id="s">0</div><div class="label">Seconds</div></div>
+      </div>
+    </section>
+
+    <section class="card pad hidden" id="galleryCard">
+      <h2>Our little gallery 📸</h2>
+      <div class="grid">
+        <div class="slot"><img src="1.jpg" alt="Memory 1"></div>
+        <div class="slot"><img src="2.jpg" alt="Memory 2"></div>
+        <div class="slot"><img src="3.jpg" alt="Memory 3"></div>
+        <div class="slot"><img src="4.jpg" alt="Memory 4"></div>
+        <div class="slot"><img src="5.jpg" alt="Memory 5"></div>
+        <div class="slot"><img src="6.jpg" alt="Memory 6"></div>
+        <div class="slot"><img src="7.jpg" alt="Memory 7"></div>
+        <div class="slot"><img src="8.jpg" alt="Memory 8"></div>
+        <div class="slot"><img src="9.jpg" alt="Memory 9"></div>
+        <div class="slot"><img src="10.jpg" alt="Memory 10"></div>
+        <div class="slot"><img src="11.jpg" alt="Memory 11"></div>
+        <div class="slot"><img src="12.jpg" alt="Memory 12"></div>
+      </div>
+    </section>
+
+    <section class="card pad hidden" id="letterCard">
+      <h2>A letter for you ✍️</h2>
+      <div class="letter">
+Dear my favorite person,
+
+Happy 7th monthsary, Bbyy! 💕
+
+Bbyy, seven months with you has been such a meaningful journey. We’ve faced challenges, misunderstandings, and moments that tested us, but through it all, we chose to stay, to understand, and to love each other even more deeply. That’s what makes what we have so special.
+
+I’m proud of how far we’ve come, of the strength we’ve built, and of the milestones we’ve reached together. These 7 months may only be the beginning bbyy, but to me, they’re proof of how much love and effort we’ve poured into us.
+
+Here’s to more months of growing together, supporting each other, and building the future we dream of. You will always be my safe place, my home, and my forever favorite person.
+
+With all my love,
+— Yours always, bbyy 💗
+      </div>
+    </section>
+
+    <section class="card pad hidden" id="timelineCard">
+      <h2>Moments I’ll never forget 🗓️</h2>
+      <div class="timeline">
+        <div class="moment"><span class="dot"></span><h3>17 Jan 2025, 20:15</h3><p>When we first met</p></div>
+        <div class="moment"><span class="dot"></span><h3>Our first date</h3><p>Your beauty Shines in My eyes Bbyy</p></div>
+        <div class="moment"><span class="dot"></span><h3>Cringe jokes</h3><p>The things that gives me more excitment in knowing you more bbyy</p></div>
+      </div>
+    </section>
+
+    <footer>Made with ❤️ by me, for you.</footer>
+  </main>
+
+  <div class="toast" id="toast">Date saved!</div>
+
+  <script>
+    const heartsC = document.getElementById('hearts');
+    function spawnHearts(){
+      for(let i=0;i<12;i++){
+        const h=document.createElement('div');
+        const size = 12 + Math.random()*18;
+        h.className='heart';
+        h.style.left = Math.random()*100 + 'vw';
+        h.style.bottom = '-20px';
+        h.style.width = h.style.height = size + 'px';
+        h.style.animationDuration = 8 + Math.random()*8 + 's';
+        h.style.animationDelay = Math.random()*6 + 's';
+        h.style.opacity = .35 + Math.random()*.4;
+        heartsC.appendChild(h);
+        setTimeout(()=>h.remove(), 16000);
+      }
+    }
+    spawnHearts(); setInterval(spawnHearts, 5000);
+
+    const typeEl = document.getElementById('typewriter');
+    const fullText = typeEl.textContent;
+    typeEl.textContent = '';
+    let i=0; (function type(){ if(i<=fullText.length){ typeEl.textContent = fullText.slice(0,i++); setTimeout(type, 40);} })();
+
+    const openBtn = document.getElementById('openBtn');
+    const sections = ['countdownCard','galleryCard','letterCard','timelineCard'].map(id=>document.getElementById(id));
+    openBtn.addEventListener('click', ()=>{
+      confetti();
+      sections.forEach(s=>s.classList.remove('hidden'));
+      window.scrollTo({top: document.getElementById('countdownCard').offsetTop - 16, behavior:'smooth'});
+    });
+
+    function confetti(){
+      const colors=['#ff6bb5','#ffd166','#7dd3fc','#a3e635','#fca5a5'];
+      for(let i=0;i<160;i++){
+        const p=document.createElement('div');
+        const size = 6 + Math.random()*8;
+        p.style.position='fixed'; p.style.zIndex=9e6;
+        p.style.left=Math.random()*100+'vw'; p.style.top='-10px';
+        p.style.width=size+'px'; p.style.height=size+'px'; p.style.background=colors[(Math.random()*colors.length)|0];
+        p.style.transform='rotate('+(Math.random()*360)+'deg)';
+        p.style.opacity=.9;
+        document.body.appendChild(p);
+        const endY = window.innerHeight + 40;
+        const endX = (Math.random()-.5)*300;
+        const dur = 1200 + Math.random()*2200;
+        const start = performance.now();
+        requestAnimationFrame(function anim(t){
+          const k = Math.min(1,(t-start)/dur);
+          p.style.transform = `translate(${endX*k}px, ${endY*k}px) rotate(${720*k}deg)`;
+          p.style.opacity = 1-k;
+          if(k<1) requestAnimationFrame(anim); else p.remove();
+        });
+      }
+    }
+
+    const musicBtn = document.getElementById('musicBtn');
+    const audio = document.getElementById('song');
+    musicBtn.addEventListener('click', async ()=>{
+      try{
+        if(audio.paused){ await audio.play(); musicBtn.textContent='Pause Music ⏸'; }
+        else{ audio.pause(); musicBtn.textContent='Play Music ♪'; }
+      }catch(e){ alert('Please interact with the page to allow audio.'); }
+    });
+
+     const dEl = document.getElementById('d');
+  const hEl = document.getElementById('h');
+  const mEl = document.getElementById('m');
+  const sEl = document.getElementById('s');
+
+  // Always calculate based on PH time (UTC+8)
+  function getPhilippinesNow() {
+    const now = new Date();
+    // Convert to UTC ms, then add 8 hours
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    return new Date(utc + (8 * 60 * 60000));
+  }
+
+  function getNext28() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), now.getMonth(), 28, 0, 0, 0); // this month's 28 at midnight
+
+  // If it's already the 28th or later, move to next month's 28
+  if (now >= target) {
+    target = new Date(now.getFullYear(), now.getMonth() + 1, 28, 0, 0, 0);
+  }
+
+  return target;
+}
+
+function tick() {
+  const target = getNext28();
+  const now = new Date();
+  const ms = target - now;
+
+  const sec = Math.floor(ms / 1000);
+  const days = Math.floor(sec / 86400);
+  const hours = Math.floor((sec % 86400) / 3600);
+  const mins = Math.floor((sec % 3600) / 60);
+  const secs = sec % 60;
+
+  dEl.textContent = String(days).padStart(2, '0');
+  hEl.textContent = String(hours).padStart(2, '0');
+  mEl.textContent = String(mins).padStart(2, '0');
+  sEl.textContent = String(secs).padStart(2, '0');
+}
+
+setInterval(tick, 1000);
+tick();
+
+
+
+    
+  </script>
+</body>
+</html>
